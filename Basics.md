@@ -45,7 +45,18 @@ The distinction between template and module recognizes the uniqueness of neuron 
  - `apply()` takes in data (either a sample `x: NeuronVector` or a batch: `xs: NeuronMatrix`) and a cache memory (`mem: SetOfMemories`) that store the temporal caches for backpropagation purpose. It returns the output of the neural network function. If no backpropagation is needed, `mem` can be set to `null`. 
  - `backpropagate()` takes the gradient data and the caches memory previously returned by `apply()`. Principally, it does the backpropagation and caches the gradient of internal parameters.
  
-The `apply()` and `backpropagation()` facilities can be parallelized with data.
+The `apply()` and `backpropagation()` facilities can be parallelized with data. For example, the following code snapshot from [Utilities.scala](../src/main/scala/neuron/math/Utilities.scala) computes the total cost of regression for a dataset of `size` points. 
+```scala
+      var sampleArray = (0 until size).toList.par
+      // ...
+      totalCost = sampleArray.map(i => {
+        val mem = initMemory()
+        val x = nn(xData(i), mem); val y = yData(i)
+        val z = distance.grad(x, yData(i))
+        nn.backpropagate(z, mem) // update dw !
+        distance(x,y)
+      }).reduce(_+_)
+```
  
 Besides, `InstanceOfNeuralNetwork` has serial member functions `setWeights()`, `getWeights()`, and `getDerativeOfWeights()` for updating and accessing the internal parameters of network, and has `init()` and `allocate()` for customized initialization.  
 
@@ -80,4 +91,3 @@ For more about types of neural network, See [Types of Neural Networks](https://g
 We also provides some utilities to work with `neuron.core._`, but keep in mind that they are very experimental. 
 
 ### Full-batch Training
-
