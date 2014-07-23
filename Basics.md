@@ -19,7 +19,7 @@ object example extends Workspace{
 }
 ``` 
 
-`NeuralNetwork` class is a template class that defines the type and hyper-parameters of a building block. For example, `SingleLayerNeuralNetwork` specifies the activation function (e.g. sigmoid, tanh, ...) for element-wise nonlinear transform. It has a member function `create()` which returns an instance of given template, as type of `InstanceOfNeuralNetwork`, that instantiates the internal parameters. For example, `LinearNeuralNetwork::create()` instantiates the internal weight and bias of a linear NN layer, which are data members of `InstanceOfLinearNeuralNetwork` class.
+`NeuralNetwork` class is a template class that defines the type and hyper-parameters of a building block. For example, `SingleLayerNeuralNetwork` specifies the activation function (e.g. sigmoid, tanh, ...) for element-wise nonlinear transform. It has a member function `create()` which returns a module with prescribed template, which is an instance of given template, as type of `InstanceOfNeuralNetwork`, that instantiates the internal parameters. For example, `LinearNeuralNetwork::create()` instantiates the internal weight and bias of a linear NN layer, which are data members of `InstanceOfLinearNeuralNetwork` class.
 
 The distinction among template and module, and mixtures of them (as we will see), provides the possibilities for sharing parameters and reusing topologies. Let's look at the following example:
 ```scala
