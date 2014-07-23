@@ -63,14 +63,20 @@ The operators accepts `NeuralNetwork`, `InstanceOfNeuralNetwork`, and mixture of
 ## Building Blocks
 
 ### Neural Network
+In this section, we show how to build a multilayer perceptron (MLP) network by following the two building blocks
+- `SingleLayerNeuralNetwork`: nonlinear activation layer
+- `LinearNeuralNetwork`: linear mapping layer
 
-- `SingleLayerNeuralNetwork`
-- `LinearNeuralNetwork`
+Unlike the traditional MLP, we design a special parameter sharing structure like
+    P0-P1-P0-P2-P0-P3-P0-...-P0-PN
+
+
+For more about types of neural network, See [Types of Neural Networks](https://github.com/bobye/neuron/wiki/Types-of-Neural-Networks)
 
 ### Function and Distance
 
 ## Other Utilities
+We also provides some utilities to work with `neuron.core._`, but keep in mind that they are very experimental. 
 
 ### Full-batch Training
-
 
