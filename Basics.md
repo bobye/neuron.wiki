@@ -68,6 +68,7 @@ In this section, we show how to build a multilayer perceptron (MLP) network by f
 - `LinearNeuralNetwork`: linear mapping layer
 
 Unlike the traditional MLP, we design a special parameter sharing structure like
+    
     P0-P1-P0-P2-P0-P3-P0-...-P0-PN
 
 
