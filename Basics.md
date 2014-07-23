@@ -21,7 +21,7 @@ object example extends Workspace{
 
 `NeuralNetwork` class is a template class that defines the type and hyper-parameters of a building block. For example, `SingleLayerNeuralNetwork` specifies the activation function (e.g. sigmoid, tanh, ...) for element-wise nonlinear transform. It has a member function `create()` which returns an instance of given template, as type of `InstanceOfNeuralNetwork`, that instantiates the internal parameters. For example, `LinearNeuralNetwork::create()` instantiates the internal weight and bias of a linear NN layer, which are data members of `InstanceOfLinearNeuralNetwork` class.
 
-The distinction among template and module, and mixtures of them (as we will see), provides the possibilities for sharing and reusing parameters. Let's look at the following example:
+The distinction among template and module, and mixtures of them (as we will see), provides the possibilities for sharing parameters and reusing topologies. Let's look at the following example:
 ```scala
 // a is template, b, c are modules
 val a = new LinearNeuralNetwork(10,5) // inputDimension: 10; outputDimension: 5
@@ -38,7 +38,7 @@ val e = ((c TIMES b TIMES a.create()) PLUS (c TIMES b TIMES a.create())).create(
 ``` 
 where `a.create()` are called twice. We will explain the operators `TIMES` and `PLUS` later.
 
-The distinction between template and module recognizes the uniqueness of neuron in the family of deep learning libraries, while most others are founded on modules and provides imperative routines for sharing parameters, such as Torch. Neuron provides the inherent and unique support for sharing or reusing parameters, and renewing new instances of neural network. 
+The distinction between template and module recognizes the uniqueness of neuron in the family of deep learning libraries, while most others are founded on modules and provides imperative routines for sharing parameters, such as Torch. Neuron provides the inherent and unique support for sharing parameters and reusing topologies of neural network. 
 
 ### Neural Network as Functions
 `InstanceOfNeuralNetwork` provides two major functions that serves for the training procedure of neural network. One is `apply()` and the other is `backpropagate()`. 
