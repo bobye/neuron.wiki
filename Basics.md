@@ -60,4 +60,17 @@ Neuron provides functional operators for composing different networks from build
 The operators accepts `NeuralNetwork`, `InstanceOfNeuralNetwork`, and mixture of them as `Operational`. Those operators are all compatible (after instantiation) with the member functions in `InstanceOfNeuralNetwork`. This provides the convenience that we only need to implement the most elementary building blocks, and complex network (as well as its `apply()`, `backpropagate()`, `getDerativeOfWeights()`, ... etc.) can then be assembled (and derived accordingly) by the operations of them. 
 
 
+## Building Blocks
+
+### Neural Network
+
+- `SingleLayerNeuralNetwork`
+- `LinearNeuralNetwork`
+
+### Function and Distance
+
+## Other Utilities
+
+### Full-batch Training
+
 
