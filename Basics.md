@@ -11,7 +11,7 @@ Neuron currently uses [breeze](https://github.com/scalanlp/breeze) for numerical
 
 ## Network Composition
 ### Template vs. Module
-A user of neuron will be able to compose complex neural networks on his/her own. The fundamental way for understanding how it works is knowing the distinction between template and module, which are `NeuralNetwork` class and `InstanceOfNeuralNetwork` class respectively. They both are inherited from `Operational` class. (See [NeuralNetwork.scala](../src/main/scala/neuron/core/NeuralNetwork.scala)) Typically, the composition of neural networks is under the umbrella of `Workspace`:
+A user of neuron will be able to compose complex neural networks on his/her own. The fundamental way for understanding how it works is knowing the distinction between template and module, which are `NeuralNetwork` class and `InstanceOfNeuralNetwork` class respectively. They both are inherited from `Operationable` class. (See [NeuralNetwork.scala](../src/main/scala/neuron/core/NeuralNetwork.scala)) Typically, the composition of neural networks is under the umbrella of `Workspace`:
 ```scala
 import neuron.core._
 object example extends Workspace{
@@ -28,7 +28,7 @@ val a = new LinearNeuralNetwork(10,5) // inputDimension: 10; outputDimension: 5
 val b = new SingleLayerNeuralNetwork(5).create()
 val c = new LinearNeuralNetwork(5,10).create() 
 
-val d = (c TIMES b TIMES a) // type Operational
+val d = (c TIMES b TIMES a) // type Operationable
 val e = (d PLUS d).create()
 println(e) //print network structures by IDs of building blocks
 ```
@@ -61,14 +61,14 @@ The `apply()` and `backpropagation()` facilities can be parallelized with data. 
 Besides, `InstanceOfNeuralNetwork` has serial member functions `setWeights()`, `getWeights()`, and `getDerativeOfWeights()` for updating and accessing the internal parameters of network, and has `init()` and `allocate()` for customized initialization.  
 
 ### Operators
-Neuron provides functional operators for composing different networks from building blocks (template or module). Typically, the returned type is unspecified, belonging to `Operational` class, therefore it always needs to call `create()` for instantiation before whenever we are to use the neural network. Here are some of them:
+Neuron provides functional operators for composing different networks from building blocks (template or module). Typically, the returned type is unspecified, belonging to `Operationable` class, therefore it always needs to call `create()` for instantiation before whenever we are to use the neural network. Here are some of them:
 - {f PLUS g}(x,y) = [f(x), g(y)] 
 - {f TIMES g}(x) = f(g(x))
 - {f SHARE g}(x) = [f(x), g(x)]
 - {f ADD g}(x) = f(x) .+ g(x)
 - {f MULT g}(x) = f(x) .* g(x)
 
-The operators accepts `NeuralNetwork`, `InstanceOfNeuralNetwork`, and mixture of them as `Operational`. Those operators are all compatible (after instantiation) with the member functions in `InstanceOfNeuralNetwork`. This provides the convenience that we only need to implement the most elementary building blocks, and complex network (as well as its `apply()`, `backpropagate()`, `getDerativeOfWeights()`, ... etc.) can then be assembled (and derived accordingly) by the operations of them. 
+The operators accepts `NeuralNetwork`, `InstanceOfNeuralNetwork`, and mixture of them as `Operationable`. Those operators are all compatible (after instantiation) with the member functions in `InstanceOfNeuralNetwork`. This provides the convenience that we only need to implement the most elementary building blocks, and complex network (as well as its `apply()`, `backpropagate()`, `getDerativeOfWeights()`, ... etc.) can then be assembled (and derived accordingly) by the operations of them. 
 
 
 ## Building Blocks
