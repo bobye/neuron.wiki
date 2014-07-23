@@ -40,7 +40,7 @@ where `a.create()` are called twice. We will explain the operators `TIMES` and `
 
 The distinction between template and module recognizes the uniqueness of neuron in the family of deep learning libraries, while most others are founded on modules and provides imperative routines for sharing parameters, such as Torch. Neuron provides the inherent and unique support for sharing parameters and reusing topologies of neural network. 
 
-### Neural Network as Functions
+### Neural Networks as Functions
 `InstanceOfNeuralNetwork` provides two major functions that serves for the training procedure of neural network. One is `apply()` and the other is `backpropagate()`. 
  - `apply()` takes in data (either a sample `x: NeuronVector` or a batch: `xs: NeuronMatrix`) and a cache memory (`mem: SetOfMemories`) that store the temporal caches for backpropagation purpose. It returns the output of the neural network function. If no backpropagation is needed, `mem` can be set to `null`. 
  - `backpropagate()` takes the gradient data and the caches memory previously returned by `apply()`. Principally, it does the backpropagation and caches the gradient of internal parameters.
