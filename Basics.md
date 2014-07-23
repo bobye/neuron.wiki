@@ -83,11 +83,10 @@ Unlike the traditional MLP, we design a special parameter sharing structure like
     P0-P1-P0-P2-P0-P3-P0-...-P0-PN
 
 ```scala
-  val P = b TIMES new LinearNeuralNetwork(5, 5)
-  val P0 = P.create()
-  val PL: List[Operationable] = (0 until 10).toList.map(i =>
-    P TIMES P0)  
-  println PL.reduce[Operationable]((a, b) => a TIMES b).create()
+val P = new SingleLayerNeuralNetwork(5).create() TIMES new LinearNeuralNetwork(5, 5)
+val P0 = P.create()
+val PL: List[Operationable] = (0 until 10).toList.map(i => P TIMES P0)  
+println PL.reduce[Operationable]((a, b) => a TIMES b).create()
 ```
 For more about types of neural network, See [Types of Neural Networks](https://github.com/bobye/neuron/wiki/Types-of-Neural-Networks)
 
