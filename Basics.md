@@ -52,10 +52,10 @@ Besides, `InstanceOfNeuralNetwork` has serial member functions `setWeights()`, `
 ### Operators
 Neuron provides functional operators for composing different networks from building blocks (template or module). Typically, the returned type is unspecified, belonging to `Operational` class, therefore it always needs to call `create()` for instantiation before whenever we are to use the neural network. Here are some of them:
 - {`f PLUS g`}(x,y) = [f(x), g(y)] 
-- {`f TIMES g`}(x) = f(g(x)), requiring `f.inputDimension == g.outputDimension` 
-- {`f SHARE g`}(x) = [f(x), g(x)], requiring `f.inputDimension == g.inputDimension`
-- {`f ADD g`}(x) = f(x) .+ g(x), requiring `f.inputDimension == g.inputDimension && f.outputDimension == g.outputDimension`
-- {`f MULT g`}(x) = f(x) .* g(x), requiring `f.inputDimension == g.inputDimension && f.outputDimension == g.outputDimension`
+- {`f TIMES g`}(x) = f(g(x))
+- {`f SHARE g`}(x) = [f(x), g(x)]
+- {`f ADD g`}(x) = f(x) .+ g(x)
+- {`f MULT g`}(x) = f(x) .* g(x)
 
 The operators accepts `NeuralNetwork`, `InstanceOfNeuralNetwork`, and mixture of them as `Operational`. Those operators are all compatible (after instantiation) with the member functions in `InstanceOfNeuralNetwork`. This provides the convenience that we only need to implement the most elementary building blocks, and complex network (as well as its `apply()`, `backpropagate()`, `getDerativeOfWeights()`, ... etc.) can then be assembled (and derived accordingly) by the operations of them. 
 
