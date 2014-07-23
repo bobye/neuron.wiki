@@ -43,7 +43,7 @@ The distinction between template and module recognizes the uniqueness of neuron 
 ### Neural Networks as Functions
 `InstanceOfNeuralNetwork` provides two major functions that serves for the training procedure of neural network. One is `apply()` and the other is `backpropagate()`. 
  - `apply()` takes in data (either a sample `x: NeuronVector` or a batch: `xs: NeuronMatrix`) and a cache memory (`mem: SetOfMemories`) that store the temporal caches for backpropagation purpose. It returns the output of the neural network function. If no backpropagation is needed, `mem` can be set to `null`. 
- - `backpropagate()` takes the gradient data and the caches memory previously returned by `apply()`. Principally, it does the backpropagation and caches the gradient of internal parameters.
+ - `backpropagate()` takes in the gradient data and the caches memory previously returned by `apply()`. Principally, it does the backpropagation and computes the gradient of internal parameters that are stored internally in the network building blocks.
  
 The `apply()` and `backpropagation()` facilities can be parallelized with data. For example, the following code snapshot from [Utilities.scala](../src/main/scala/neuron/math/Utilities.scala) computes the total cost of regression for a dataset of `size` points. 
 ```scala
