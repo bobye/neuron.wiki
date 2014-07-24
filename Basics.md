@@ -89,7 +89,7 @@ In this section, we show how to build a multilayer perceptron (MLP) network by t
 
 Unlike the traditional MLP, we design a special parameter sharing structure like
     
-    P0-P1-P0-P2-P0-P3-P0-...-P0-PN
+| P0 | P1 | P0 | P2 | ... | P0 | PN |
 
 ```scala
 val P = new SingleLayerNeuralNetwork(5).create() TIMES new LinearNeuralNetwork(5, 5)
