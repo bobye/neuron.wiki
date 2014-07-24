@@ -32,11 +32,11 @@ val d = (c TIMES b TIMES a) // type Operationable
 val e = (d PLUS d).create()
 println(e) //print network structures by IDs of building blocks
 ```
-Here `a` serves as a template building block in `d`, while `b` and `c` are instantiated modules in `d`. By duplicating `d` in building `e`, modules are copied by references and template are copied in twice that yields two distanctive modules of `a` by `(d PLUS d).create()`. Therefore, it is equivalent as follows
+Here `a` serves as a template building block in `d`, while `b` and `c` are instantiated modules in `d`. Therefore, By duplicating `d` in building `e`, the internal parameters of `b` are shared, while the topological structure of `d` is reused without instantiating `a`. Thus, modules `b` and `c` are copied by references and the template `a` is copied in a way that yields two distanctive modules via `a.create()` by `(d PLUS d).create()`. It is equivalent as follows
 ```
 val e = ((c TIMES b TIMES a.create()) PLUS (c TIMES b TIMES a.create())).create()
 ``` 
-where `a.create()` are called twice. We will explain the operators `TIMES` and `PLUS` later.
+We will explain the operators `TIMES` and `PLUS` later.
 
 The distinction between template and module recognizes the uniqueness of neuron in the family of deep learning libraries, while most others are founded on modules and provides imperative routines for sharing parameters, such as Torch. Neuron provides the inherent and unique support for sharing parameters and reusing topologies of neural network. 
 
