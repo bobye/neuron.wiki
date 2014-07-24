@@ -108,6 +108,11 @@ class `NeuronFunction` has two major member calls: `apply()` and `grad()` that r
 
 In training neural network, one usually needs to select a loss function and back-propagate the corresponding gradients through neural network. In particular, most of them require the loss function to be in a form of distance between predictor `x` and known outcome `y`. Neuron has `DistanceFunction` class that has `apply(x,y)`, `grad(x,y)` and `applyWithGrad(x,y)` member calls that return loss value or/and partial gradient against `x`. For example, `L2Distance` is the Euclidean loss, and `SoftMaxDistance` is the softmax loss (sometimes called cross-entropy loss). See [DistanceFunctions.scala](../src/main/scala/neuron/math/DistanceFunctions.scala)
 
+### Regularization
+Parameter regularization is crucial for neural network training. There are a bunch of tricks that focus on training neural network with regularization. We describe the basic framework to work with regularization here.
+
+Basically, each neural building block should take care of its own parameter regularization method, which stays invisible to an end user. For example, `LinearNeuralNetwork` has its regularized variant (sub-class) `RegularizedLinearNN` whose instantiation returns regularized loss (+ weight decay) and updates gradient by `getDerativeOfWeights(): Double`. Similarly, `SingleLayerNeuralNetwork` has its regularized variant (sub-class) `SparseSingleLayerNN` which enforces sparsity on activations and `AutoEncoder` can compute regularization by its reconstruction loss. For the conventional setting, regularized building block should have a hyper-parameter member, say `regCost: Double`, to control the strength of regularizations. 
+
 ## Other Utilities
 We also provides some utilities to work with `neuron.core._`, but keep in mind that they are very experimental. 
 
