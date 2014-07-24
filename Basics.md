@@ -91,6 +91,13 @@ println PL.reduce[Operationable](_ TIMES _).create()
 For more about types of neural network, See [Types of Neural Networks](https://github.com/bobye/neuron/wiki/Types-of-Neural-Networks)
 
 ### Function and Distance
+`SingleLayerNeuralNetwork` by default is a sigmoid element-wise transformation. But one is capable to customize it by using different activation function which is of class `NeuronFunction`:
+```scala
+val P = new SingleLayerNeuralNetwork(5, TanhFunction)
+```
+class `NeuronFunction` has two major member calls: `apply()` and `grad()` that returns the value and gradient at given input vector (or batches), respectively. See [Functions.scala](../src/main/scala/neuron/math/Functions.scala)
+
+In training neural network, one usually needs to select a loss function and back-propagate the corresponding gradients through neural network. In particular, most of them require the loss function to be in a form of distance between predictor `x` and known outcome `y`. Neuron has `DistanceFunction` class that has `apply(x,y)`, `grad(x,y)` and `applyWithGrad(x,y)` member calls that return loss value or/and partial gradient against `x`. For example, `L2Distance` is the Euclidean loss, and `SoftMaxDistance` is the softmax loss (sometimes called cross-entropy loss). See [DistanceFunctions.scala](../src/main/scala/neuron/math/DistanceFunctions.scala)
 
 ## Other Utilities
 We also provides some utilities to work with `neuron.core._`, but keep in mind that they are very experimental. 
