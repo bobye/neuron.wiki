@@ -40,6 +40,8 @@ We will explain the operators `TIMES` and `PLUS` later.
 
 The distinction between template and module recognizes the uniqueness of neuron in the family of deep learning libraries, while most others are founded on modules and provides imperative routines for sharing parameters, such as Torch. Neuron provides the inherent and unique support for sharing parameters and reusing topologies of neural network. 
 
+One way to understand why it is so important to distinguish them when building an AI system can be revealed by the following metaphor: In the process of decision making, we have maintained a set of knowledge at different abstraction levels. Some knowledge is global (or methodological) that we have to share them no matter what particular situation we tackle. Some knowledge is domain specific that we should consider in solving a domain-restricted problem and properly integrate with the global knowledge. Nevertheless, the procedure of learning the domain-specific knowledge can be so similar that we don't need to build another different AI system, but to use an existing one. 
+
 ### Neural Networks as Functions
 `InstanceOfNeuralNetwork` provides two major functions that serves for the training procedure of neural network. One is `apply()` and the other is `backpropagate()`. 
  - `apply()` takes in data (either a sample `x: NeuronVector` or a batch: `xs: NeuronMatrix`) and a cache memory (`mem: SetOfMemories`) that store the temporal caches for backpropagation purpose. It returns the output of the neural network function. If no backpropagation is needed, `mem` can be set to `null`. 
