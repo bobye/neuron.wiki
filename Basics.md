@@ -21,7 +21,7 @@ object example extends Workspace{
 }
 ``` 
 
-`NeuralNetwork` class is a template class that defines the type and hyper-parameters of a building block. For example, `SingleLayerNeuralNetwork` specifies the activation function (e.g. sigmoid, tanh, ...) for element-wise nonlinear transform. It has a member function `create()` which returns a module with prescribed template, which is an instance of given template, as type of `InstanceOfNeuralNetwork`, that instantiates the internal parameters. For example, `LinearNeuralNetwork::create()` instantiates the internal weight and bias of a linear NN layer, which are data members of `InstanceOfLinearNeuralNetwork` class.
+`NeuralNetwork` class is a template class that defines the type and hyper-parameters of a neural building block. For example, `SingleLayerNeuralNetwork` specifies the activation function (e.g. sigmoid, tanh, ...) for element-wise nonlinear transform. It has a member function `create()` which returns a module with prescribed template, which is an instance of given template, as type of `InstanceOfNeuralNetwork`, that instantiates the internal parameters. For example, `LinearNeuralNetwork::create()` instantiates the internal weight and bias of a linear NN layer, which are data members of `InstanceOfLinearNeuralNetwork` class.
 
 The distinction among template and module, and mixtures of them (as we will see), provides the possibilities for sharing parameters and reusing topologies. Let's look at the following example:
 ```scala
@@ -32,7 +32,7 @@ val c = new LinearNeuralNetwork(5,10).create()
 
 val d = (c TIMES b TIMES a) // type Operationable
 val e = (d PLUS d).create()
-println(e) //print network structures by IDs of building blocks
+println(e) //print network structures by IDs of neural building blocks
 ```
 Here `a` serves as a template building block in `d`, while `b` and `c` are instantiated modules in `d`. Therefore, By duplicating `d` in building `e`, the internal parameters of `b` are shared, while the topological structure of `d` is reused without instantiating `a`. Thus, modules `b` and `c` are copied by references and the template `a` is copied in a way that yields two distanctive modules via `a.create()` by `(d PLUS d).create()`. It is equivalent as follows
 ```
@@ -47,7 +47,7 @@ Note: One way to understand why it is so important to distinguish them when buil
 ### Neural Networks as Functions
 `InstanceOfNeuralNetwork` provides two major functions that serves for the training procedure of neural network. One is `apply()` and the other is `backpropagate()`. 
  - `apply()` takes in data (either a sample `x: NeuronVector` or a batch: `xs: NeuronMatrix`) and a cache memory (`mem: SetOfMemories`) that store the temporal caches for backpropagation purpose. It returns the output of the neural network function. If no backpropagation is needed, `mem` can be set to `null`. 
- - `backpropagate()` takes in the gradient data and the caches memory previously returned by `apply()`. Principally, it does the backpropagation and computes the gradient of internal parameters that are stored internally in the network building blocks.
+ - `backpropagate()` takes in the gradient data and the caches memory previously returned by `apply()`. Principally, it does the backpropagation and computes the gradient of internal parameters that are stored internally in the neural building blocks.
  
 The `apply()` and `backpropagation()` facilities can be parallelized with data. For example, the following code snapshot from [Utilities.scala](../src/main/scala/neuron/math/Utilities.scala) computes the total cost of regression for a dataset of `size` points. 
 ```scala
@@ -65,7 +65,7 @@ The `apply()` and `backpropagation()` facilities can be parallelized with data. 
 Besides, `InstanceOfNeuralNetwork` has serial member functions `setWeights()`, `getWeights()`, and `getDerativeOfWeights()` for updating and accessing the internal parameters of network, and has `init()` and `allocate()` for customized initialization.  
 
 ### Operators
-Neuron provides functional operators for composing different networks from building blocks (template or module). Typically, the returned type is unspecified, belonging to `Operationable` class, therefore it always needs to call `create()` for instantiation before whenever we are to use the neural network. Here are some of them:
+Neuron provides functional operators for composing different networks from neural building blocks (template or module). Typically, the returned type is unspecified, belonging to `Operationable` class, therefore it always needs to call `create()` for instantiation before whenever we are to use the neural network. Here are some of them:
 
 | Operations | Math |
 |------------|------|
@@ -83,7 +83,7 @@ The operators accepts `NeuralNetwork`, `InstanceOfNeuralNetwork`, and mixture of
 ## Building Facilities
 
 ### Neural Network
-In this section, we show how to build a multilayer perceptron (MLP) network by following the two building blocks
+In this section, we show how to build a multilayer perceptron (MLP) network by the following two neural building blocks
 - `SingleLayerNeuralNetwork`: nonlinear activation layer
 - `LinearNeuralNetwork`: linear mapping layer
 
