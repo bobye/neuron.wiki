@@ -80,7 +80,7 @@ Neuron provides functional operators for composing different networks from build
 The operators accepts `NeuralNetwork`, `InstanceOfNeuralNetwork`, and mixture of them as `Operationable`. Those operators are all compatible (after instantiation) with the member functions in `InstanceOfNeuralNetwork`. This provides the convenience that we only need to implement the most elementary building blocks, and complex network (as well as its `apply()`, `backpropagate()`, `getDerativeOfWeights()`, ... etc.) can then be assembled (and derived accordingly) by the operations of them. 
 
 
-## Building Blocks
+## Building Facilities
 
 ### Neural Network
 In this section, we show how to build a multilayer perceptron (MLP) network by following the two building blocks
@@ -111,7 +111,7 @@ In training neural network, one usually needs to select a loss function and back
 ### Regularization
 Parameter regularization is crucial for neural network training. There are a bunch of tricks that focus on training neural network with regularization. We describe the basic framework to work with regularization here.
 
-Basically, each neural building block should take care of its own parameter regularization method, which stays invisible to an end user. For example, `LinearNeuralNetwork` has its regularized variant (sub-class) `RegularizedLinearNN` whose instantiation returns regularized loss (+ weight decay) and updates gradient by `getDerativeOfWeights(): Double`. Similarly, `SingleLayerNeuralNetwork` has its regularized variant (sub-class) `SparseSingleLayerNN` which enforces sparsity on activations and `AutoEncoder` can compute regularization by its reconstruction loss. For the conventional setting, regularized building block should have a hyper-parameter member, say `regCost: Double`, to control the strength of regularizations. 
+Basically, each neural building block should take care of its own parameter regularization method, which stays invisible to an end user. For example, `LinearNeuralNetwork` has its regularized variant (sub-class) `RegularizedLinearNN` whose instantiation returns regularized loss (+ weight decay) and updates gradient by `getDerativeOfWeights(): Double`. Similarly, `SingleLayerNeuralNetwork` has its regularized variant (sub-class) `SparseSingleLayerNN` which enforces sparsity on activations and `AutoEncoder` can compute regularization by its reconstruction loss. For the conventional setting, regularized neural building block should have a hyper-parameter member, say `regCost: Double`, to control the strength of regularizations. 
 
 ## Other Utilities
 We also provides some utilities to work with `neuron.core._`, but keep in mind that they are very experimental. 
