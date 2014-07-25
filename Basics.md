@@ -73,10 +73,10 @@ Neuron provides functional operators for composing different networks from neura
 | TIMES  | `{f ** g}(x)`  | `f(g(x))`      |
 | SHARE  | `{f & g}(x)`  | `[f(x), g(x)]` |
 | ADD    | `{f + g}(x)`    | `f(x) + g(x)` |
-| MULT   | `{f * g}(x)`   | `f(x) ⊙ g(x)` |
-| TENSOR | `{f \* g}(x,y)` | `f(x) ⊗ g(y)` |
+| MULT   | `{f * g}(x)`   | `f(x) ⊙ g(x)` (element-wise multiplication) |
+| TENSOR | `{f \* g}(x,y)` | `f(x) ⊗ g(y)` (tensor product) |
 | mTENSOR | `{f \\* g}(x,y)` | `[f(x) ⊗ g(y), f(x), g(y)]` |
-| REPEAT | `{f :+ 3}(x)` | `[f(x), f(x), f(x)]` |
+| REPEAT | `{f :+ n}(x)` | `[f(x), f(x), ... , f(x)]` (repeat n times) |
 
 The operators accepts `NeuralNetwork`, `InstanceOfNeuralNetwork`, and mixture of them as `Operationable`. Those operators are all compatible (after instantiation) with the member functions in `InstanceOfNeuralNetwork`. This provides the convenience that we only need to implement the most elementary building blocks, and complex network (as well as its `apply()`, `backpropagate()`, `getDerativeOfWeights()`, ... etc.) can then be assembled (and derived accordingly) by the operations of them. 
 
