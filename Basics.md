@@ -115,6 +115,8 @@ Parameter regularization is crucial for neural network training. There are a bun
 
 Basically, each neural building block should take care of its own parameter regularization method, which stays invisible to an end user. For example, `LinearNeuralNetwork` has its regularized variant (sub-class) `RegularizedLinearNN` whose instantiation returns regularized loss (+ weight decay) and updates gradient by `getDerativeOfWeights(): Double`. Similarly, `SingleLayerNeuralNetwork` has its regularized variant (sub-class) `SparseSingleLayerNN` which enforces sparsity on activations and `AutoEncoder` can compute regularization by its reconstruction loss. For the conventional setting, regularized neural building block should have a hyper-parameter member, say `regCost: Double`, to control the strength of regularizations. 
 
+Besides energy-based regularization, neuron also provides the training tricks of dropout (`DropoutSingleLayerNN` class) and maxout (`MaxoutSingleLayerNN` class). 
+
 ## Other Utilities
 We also provides some utilities to work with `neuron.core._`, but keep in mind that they are very experimental. 
 
