@@ -47,9 +47,9 @@ Note: One way to understand why it is so important to distinguish them when buil
 ### Neural Networks as Functions
 `InstanceOfNeuralNetwork` provides two major functions that serves for the training procedure of neural network. One is `apply()` and the other is `backpropagate()`. 
  - `apply()` takes in data (either a sample `x: NeuronVector` or a batch: `xs: NeuronMatrix`) and a cache memory (`mem: SetOfMemories`) that store the temporal caches for backpropagation purpose. It returns the output of the neural network function. If no backpropagation is needed, `mem` can be set to `null`. 
- - `backpropagate()` takes in the gradient data and the caches memory previously returned by `apply()`. Principally, it does the backpropagation and computes the gradient of internal parameters that are stored internally in the neural building blocks.
+ - `backpropagate()` takes in the gradient data and the caches memory previously returned by `apply()`. Principally, it does the backpropagation and updates the gradient of internal parameters that are stored internally in the neural building blocks.
  
-The `apply()` and `backpropagation()` facilities can be parallelized with data. For example, the following code snapshot from [Utilities.scala](../src/main/scala/neuron/math/Utilities.scala) computes the total cost of regression for a dataset of `size` points. 
+The `apply()` and `backpropagation()` facilities can be parallelized with data. For example, the following code snapshot from [Utilities.scala](../src/main/scala/neuron/math/Utilities.scala) computes the total cost of regression for a dataset of `size` points using data parallelization:
 ```scala
       var sampleArray = (0 until size).toList.par
       // ...
