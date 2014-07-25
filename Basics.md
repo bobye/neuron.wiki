@@ -34,7 +34,7 @@ val d = (c TIMES b TIMES a) // type Operationable
 val e = (d PLUS d).create()
 println(e) //print network structures by IDs of neural building blocks
 ```
-Here `a` serves as a template building block in `d`, while `b` and `c` are instantiated modules in `d`. Therefore, By duplicating `d` in building `e`, the internal parameters of `b` are shared, while the topological structure of `d` is reused without instantiating `a`. Thus, modules `b` and `c` are copied by references and the template `a` is copied in a way that yields two distanctive modules via `a.create()` by `(d PLUS d).create()`. It is equivalent as follows
+Here `a` serves as a template building block in `d`, while `b` and `c` are instantiated modules in `d`. Therefore, By duplicating `d` in building `e`, the internal parameters of `c` are shared, while the topological structure of `d` is reused without instantiating `a`. Thus, modules `b` and `c` are copied by references and the template `a` is copied in a way that yields two distanctive modules via `a.create()` by `(d PLUS d).create()`. It is equivalent as follows
 ```
 val e = ((c TIMES b TIMES a.create()) PLUS (c TIMES b TIMES a.create())).create()
 ``` 
