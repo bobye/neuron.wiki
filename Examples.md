@@ -7,6 +7,6 @@
  ![UFLDL SAE](https://raw.githubusercontent.com/bobye/neuron/master/data/UFLDL/sparseae/results25.png)
 
 
-- run Multi-layer Perceptron on [MNIST Variations](http://www.iro.umontreal.ca/~lisa/twiki/bin/view.cgi/Public/MnistVariations)
+- run Multi-layer Perceptron on [MNIST](http://yann.lecun.com/exdb/mnist/) and [MNIST Variations](http://www.iro.umontreal.ca/~lisa/twiki/bin/view.cgi/Public/MnistVariations)
 
     sbt 'run-main neuron.examples.MLP_MNIST basic train std t10k'
