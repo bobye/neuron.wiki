@@ -5,3 +5,8 @@ run [UFLDL Sparse AutoEncoder exercise](http://ufldl.stanford.edu/wiki/index.php
 	sbt 'run-main neuron.examples.ImageAutoEncoderTest'
 
  ![UFLDL SAE](https://raw.githubusercontent.com/bobye/neuron/master/data/UFLDL/sparseae/results25.png)
+
+
+run Multi-layer Perceptron on [MNIST Variations](http://www.iro.umontreal.ca/~lisa/twiki/bin/view.cgi/Public/MnistVariations)
+
+    sbt 'run-main neuron.examples.MLP_MNIST basic train std t10k'
