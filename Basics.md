@@ -30,15 +30,15 @@ val a = new LinearNeuralNetwork(10,5) // inputDimension: 10; outputDimension: 5
 val b = new SingleLayerNeuralNetwork(5).create()
 val c = new LinearNeuralNetwork(5,10).create() 
 
-val d = (c TIMES b TIMES a) // type Operationable
-val e = (d PLUS d).create()
+val d = (c ** b ** a) // type Operationable
+val e = (d ++ d).create()
 println(e) //print network structures by IDs of neural building blocks
 ```
-Here `a` serves as a template building block in `d`, while `b` and `c` are instantiated modules in `d`. Therefore, By duplicating `d` in building `e`, the internal parameters of `c` are shared, while the topological structure of `d` is reused without instantiating `a`. Thus, modules `b` and `c` are copied by references and the template `a` is copied in a way that yields two distanctive modules via `a.create()` by `(d PLUS d).create()`. It is equivalent as follows
+Here `a` serves as a template building block in `d`, while `b` and `c` are instantiated modules in `d`. Therefore, By duplicating `d` in building `e`, the internal parameters of `c` are shared, while the topological structure of `d` is reused without instantiating `a`. Thus, modules `b` and `c` are copied by references and the template `a` is copied in a way that yields two distanctive modules via `a.create()` by `(d ++ d).create()`. It is equivalent as follows
 ```scala
-val e = ((c TIMES b TIMES a.create()) PLUS (c TIMES b TIMES a.create())).create()
+val e = ((c ** b ** a.create()) PLUS (c ** b ** a.create())).create()
 ``` 
-We will explain the operators `TIMES` and `PLUS` later.
+We will explain the operators `**` and `++` later.
 
 The distinction between template and module recognizes the uniqueness of neuron in the family of deep learning libraries, while most others are founded on modules and provides imperative routines for sharing parameters, such as Torch. Neuron provides the inherent and unique support for sharing parameters and reusing topologies of neural network. 
 
@@ -95,10 +95,10 @@ Unlike the traditional MLP, we design a special parameter sharing structure like
 
 
 ```scala
-val P = new SingleLayerNeuralNetwork(5).create() TIMES new LinearNeuralNetwork(5, 5)
+val P = new SingleLayerNeuralNetwork(5).create() ** new LinearNeuralNetwork(5, 5)
 val P0 = P.create()
-val PL: List[Operationable] = (0 until 10).toList.map(i => P TIMES P0)  
-println PL.reduce[Operationable](_ TIMES _).create()
+val PL: List[Operationable] = (0 until 10).toList.map(i => P ** P0)  
+println PL.reduce[Operationable](_ ** _).create()
 ```
 For more about types of neural network, See [Types of Neural Networks](https://github.com/bobye/neuron/wiki/Types-of-Neural-Networks)
 
