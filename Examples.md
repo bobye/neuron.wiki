@@ -4,7 +4,7 @@
 ```
 sbt 'run-main neuron.examples.ImageAutoEncoderTest'
 ```
-<img src="https://raw.githubusercontent.com/bobye/neuron/master/data/UFLDL/sparseae/results25.png" alt="UFLDL SAE" width=250>
+<img src="https://raw.githubusercontent.com/bobye/neuron/master/data/UFLDL/sparseae/results25.png" alt="UFLDL SAE" width=250 />
 
 
 - run Multi-layer Perceptron on [MNIST](http://yann.lecun.com/exdb/mnist/) and [MNIST Variations](http://www.iro.umontreal.ca/~lisa/twiki/bin/view.cgi/Public/MnistVariations)
