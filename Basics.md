@@ -6,6 +6,9 @@ Neural Network (NN) has received renewed attention in recent years in the area o
 
 Neuron, as yet another library for deep learning, was created for my personal research, but also aimed at more general deep learning practitioners. It does not focus on one or two types of neural network structures, but provides generic mechanism for designing novel structures. This means, it may not be computational optimized for certain tasks, such as large-scale CNN for image recognition or so. 
 
+
+## Design Rationale
+
 ## Numerics
 Neuron currently uses [breeze](https://github.com/scalanlp/breeze) for numerical computations of vectors and matrices. It has two classes, `NeuronVector` and `NeuronMatrix` (from `neuron.math._`), which interface to `DenseVector[Double]` and `DenseMatrix[Double]` of breeze and are fed to `neuron.core._`. See [LinearAlgebra.scala](../src/main/scala/neuron/math/LinearAlgebra.scala) for more information.
 
