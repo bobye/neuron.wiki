@@ -4,7 +4,7 @@ In this page, we will explain the basic concepts of neuron and how neuron works.
 ## Why neuron?
 Neural Network (NN) has received renewed attention in recent years in the area of machine learning, computer vision, and signal processing. The revival of neural network attributes to its flexibilities in designing heterogeneous architectures, customizing objective, and choosing training tricks. There already exist many libraries that partially support deep learning, for example, theano, torch7, etc.
 
-Neuron, as yet another library for deep learning, was created for my personal research, but also aimed at more general deep learning practitioners. It does not focus on one or two types of neural network structures, but provides generic mechanism for designing novel structures. This means, it may not be computational optimized for certain tasks, such as large-scale CNN for image recognition or so. 
+Neuron, as yet another library for deep learning, was created for my personal research, but also aimed at more general deep learning practitioners. It does not focus on one or two types of special neural network structures, but provides generic mechanism for designing novel, and often recursive, structures and handling heterogeneous data. This means, it may not be computational optimized for certain tasks, such as large-scale CNN for image recognition or so. 
 
 
 ## Design Rationale
