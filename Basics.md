@@ -59,7 +59,7 @@ Note: One way to understand why it is so important to distinguish them when buil
  - `apply()` takes in data (either a sample `x: NeuronVector` or a batch: `xs: NeuronMatrix`) and a cache memory (`mem: SetOfMemories`) that store the temporal caches for backpropagation purpose. It returns the output of the neural network function. If no backpropagation is needed, `mem` can be set to `null`. 
  - `backpropagate()` takes in the gradient data and the caches memory previously returned by `apply()`. Principally, it does the backpropagation and updates the gradient of internal parameters that are stored internally in the neural building blocks.
  
-The `apply()` and `backpropagation()` facilities can be parallelized with data. For example, the following code snapshot from [Utilities.scala](../src/main/scala/neuron/math/Utilities.scala) computes the total cost of regression for a dataset of `size` points using data parallelization:
+The `apply()` and `backpropagation()` facilities can be parallelized with data. For example, the following code snapshot from [Utilities.scala](../src/main/scala/neuron/math/Utilities.scala) computes the total cost of regression for a dataset of `size` points using data parallelization: 
 ```scala
       var sampleArray = (0 until size).toList.par // yeah! data parallelization is as simple as appending .par
       // ...
@@ -71,7 +71,8 @@ The `apply()` and `backpropagation()` facilities can be parallelized with data. 
         distance(x,y)
       }).reduce(_+_)
 ```
- 
+Here suppose `nn` is an `InstanceOfNeuralNetwork` type object (aka, a trainable neural network) that has been composed in the way as described in previous section. 
+
 Besides, `InstanceOfNeuralNetwork` has serial member functions `setWeights()`, `getWeights()`, and `getDerativeOfWeights()` for updating and accessing the internal parameters of network, and has `init()` and `allocate()` for customized initialization.  
 
 ### Operators
