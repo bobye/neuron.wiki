@@ -4,12 +4,17 @@ In this page, we will explain the basic concepts of neuron and how neuron works.
 ## Why neuron?
 Neural Network (NN) has received renewed attention in recent years in the area of machine learning, computer vision, and signal processing. The revival of neural network attributes to its flexibilities in designing heterogeneous architectures, customizing objective, and choosing training tricks. There already exist many libraries that partially support deep learning, for example, theano, torch7, etc.
 
-Neuron, as yet another library for deep learning, was (originally) created for my personal research, but also aimed at more general deep learning practitioners. It does not focus on one or two types of special neural network structures, and instead provides more generic mechanism for designing difficult structures and handling heterogeneous data. This means, it may not be computational optimized for certain tasks, such as large-scale CNN for image recognition or so. At the cost, it would be more easy to implement a neural network with recursive topologies, or with hierarchically shared parameters using neuron, as will be explained in next section. 
+Neuron, as yet another library for deep learning, was (originally) created for my personal research, but also aimed at more general deep learning practitioners. It does not focus on one or two types of special neural network structures, and instead provides more generic mechanism for designing difficult structures and handling heterogeneous data. This means, it may not be computational optimized for certain tasks, such as large-scale CNN for image recognition or so. At a cost, it would be more easy to implement a neural network with recursive topologies, or with hierarchically shared parameters using neuron, as will be explained in the next section. 
 
 
 ## Design Rationale
 
-(TBA)
+There are two major aspects to master neuron. One is the separation/orthonormality between neural networks and data flows. The other is the "design-by-run" scheme underpinning the use of neural networks that substantially differs from the popularly used "design-and-run" scheme. 
+
+The separation/orthonormality between neural networks and data flows ensures that a neural network is its own an object and maintains its internal states (parameters, and aggregated gradients) without interfering external data flows (data input, caches, output costs etc.) It makes neuron convenient to handle data parallelization, because a neural network can simultaneously process two or more independent data flows. 
+
+The "Design-by-Run" scheme is also an important design decision to neuron that has both pros and cons. Most existing neural network library today follows "Design-and-Run" scheme or a declarative approach that first compile a pre-determined network structure and then train against a dataset. In such way, one can pre-allocate any necessary cache space to ensure that there are minimal memory reallocations in training,
+thus minimize the memory footprint whenever possible and have substantially optimized performance. Meanwhile, such a declarative approach also makes the underlying neural network static during the lifetime of training. The "Design-by-Run" scheme instead treats the neural networks morphologically, i.e. they are composed and (can) deform on-the-fly. At a cost, it will ask for onsite memory allocation whenever needed. Fortunately, Scala will take care of the memory management part and make it mostly invisible to the user. 
 
 ## Numerics
 Neuron currently uses [breeze](https://github.com/scalanlp/breeze) for numerical computations of vectors and matrices. It has two classes, `NeuronVector` and `NeuronMatrix` (from `neuron.math._`), which interface to `DenseVector[Double]` and `DenseMatrix[Double]` of breeze and are fed to `neuron.core._`. See [LinearAlgebra.scala](../src/main/scala/neuron/math/LinearAlgebra.scala) for more information.
