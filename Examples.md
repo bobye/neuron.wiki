@@ -9,5 +9,5 @@ sbt 'run-main neuron.examples.ImageAutoEncoderTest'
 
 - run Multi-layer Perceptron on [MNIST](http://yann.lecun.com/exdb/mnist/) and [MNIST Variations](http://www.iro.umontreal.ca/~lisa/twiki/bin/view.cgi/Public/MnistVariations)
 ```
-sbt 'run-main neuron.examples.MLP_MNIST basic train std t10k'
+sbt 'run-main neuron.examples.MLP_MNIST'
 ```
