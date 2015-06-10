@@ -61,10 +61,10 @@ Note: One way to understand why it is so important to distinguish them when buil
  
 The `apply()` and `backpropagation()` facilities can be parallelized with data. For example, the following code snapshot from [Utilities.scala](../src/main/scala/neuron/math/Utilities.scala) computes the total cost of regression for a dataset of `size` points using data parallelization:
 ```scala
-      var sampleArray = (0 until size).toList.par
+      var sampleArray = (0 until size).toList.par // yeah! data parallelization is as simple as appending .par
       // ...
       totalCost = sampleArray.map(i => {
-        val mem = initMemory()
+        val mem = initMemory(nn)
         val x = nn(xData(i), mem); val y = yData(i)
         val z = distance.grad(x, yData(i))
         nn.backpropagate(z, mem) // update dw !
