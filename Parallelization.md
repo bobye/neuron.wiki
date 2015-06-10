@@ -1,0 +1,1 @@
+This section introduces the simple usage of data parallelization in neuron.
