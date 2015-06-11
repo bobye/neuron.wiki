@@ -83,7 +83,7 @@ Neuron provides functional operators for composing different networks from neura
 | PLUS   | `{f ++ g}(x,y)` | `[f(x), g(y)]` | 
 | TIMES  | `{f ** g}(x)`  | `f(g(x))`      |
 | SHARE  | `{f & g}(x)`  | `[f(x), g(x)]` |
-| ADD    | `{f + g}(x)`    | `f(x) + g(x)` |
+| ADD    | `{f + g}(x,y)`    | `f(x) + g(y)` |
 | MULT   | `{f * g}(x)`   | `f(x) ⊙ g(x)` (element-wise multiplication) |
 | TENSOR | `{f \* g}(x,y)` | `f(x) ⊗ g(y)` (tensor product) |
 | mTENSOR | `{f \\* g}(x,y)` | `[f(x) ⊗ g(y), f(x), g(y)]` |
