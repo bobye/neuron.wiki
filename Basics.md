@@ -9,7 +9,7 @@ Neuron, as yet another library for deep learning, was (originally) created for m
 
 ## Design Rationale
 
-There are two major aspects to master neuron. One is the separation/orthonormality between neural networks and data flows. The other is the "design-by-run" scheme underpinning the use of neural networks that substantially differs from the popularly used "design-and-run" scheme. 
+There are two major aspects to master neuron. One is the separation/orthonormality between neural networks and data flows. The other is the "design-by-run" scheme underpinning the use of neural networks that substantially differs from the popularly used "design-and-run" scheme (policy-based design). 
 
 The separation/orthonormality between neural networks and data flows ensures that a neural network is its own an object and maintains its internal states (parameters, and aggregated gradients) without interfering external data flows (data input, caches, output costs etc.) It makes neuron convenient to handle data parallelization, because a neural network can simultaneously process two or more independent data flows. 
 
